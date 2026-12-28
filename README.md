@@ -1,11 +1,14 @@
 ### I Have Been Pwned: Evidence from Florida Voter Registration Data
 
-We query [HIBP](https://haveibeenpwned.com/) with emails from the [Florida voter registration database](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/UBIG3F) to estimate how often people's data has been breached. 83.9% of people have had their data breached at least once. The mean number of breaches per email is 6.2, and the median is 5. The average number of serious breaches, e.g., breaches where sensitive data like audio recordings, drug habits, photos, etc., associated with an email, is 3.6; the median is 3. Given that data from only a small sliver of breaches are public and given that these breaches are related to one email (people often have multiple addresses), the total number is likely much higher.
+We used [HIBP](https://haveibeenpwned.com/) and emails from the [Florida voter registration database](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/UBIG3F) to study how often an address appears in a recorded breach.
 
+The [archived analysis](https://github.com/themains/pwned_voters/blob/0db22e97fa8bcc4d6d0cd71a70e3be266cee9417/notebooks/05_concat_fl_dat_analyze.ipynb) counted at least one breach in 1,131,494 of 1,348,186 rows (83.9%). The [input notebook](notebooks/03_create_final_left_table.ipynb) reports only 1,311,470 rows before filtering. The earlier analysis could count a row more than once and treated missing results as zeros. The original inputs and run log are needed to establish the rate among distinct eligible addresses. These figures cannot establish the percentage of Florida voters whose data were breached.
+
+The tables and figures below describe the archived rows. The mean number of recorded breaches was 6.2 and the median was 5. For serious breaches the mean was 3.7 and the median was 3. A breach is classified as serious if it involved any of the [listed sensitive data classes](notebooks/05_concat_fl_dat_analyze.ipynb). We cannot tell which fields were exposed for each address.
 
 |       |   total_breaches |   serious_breaches |   non_fab_breaches |
 |:------|-----------------:|-------------------:|-------------------:|
-| count |      1.34819e+06 |        1.34819e+06 |        1.34819e+06 |
+| count |        1,348,186 |          1,348,186 |          1,348,186 |
 | mean  |      6.22427     |        3.65431     |        6.22425     |
 | std   |      5.865       |        3.90145     |        5.86484     |
 | min   |      0           |        0           |        0           |
@@ -18,9 +21,9 @@ We query [HIBP](https://haveibeenpwned.com/) with emails from the [Florida voter
 
 ### Digital Divide: Sociodemographic Predictors of Breaches
 
-The median number of breaches rises sharply from 2.5 to over six between 18 and 45 years before steadily declining to 3. This trend may reflect a combination of things: 1. total number of online accounts (which plausibly increases with age till you reach people who were too old to sign up for too many services), 2. digital savviness, which may be greatest among the youngest. ([Winsorizing](figs/age_winsorized_breaches.png) doesn't change the pattern much.)
+The curves smooth individual breach counts by age, measured as 2022 minus birth year. The median count was 3 through age 25, 5 at ages 26–50 and 51–65, and 4 at ages 66–120. The [second curve](figs/age_winsorized_breaches.png) caps the upper fifth of counts before smoothing.
 
-The differences across sex and race/ethnicity are not very stark. The difference between the median number of breaches for men and women is zero and the 75th percentile is 1. For race/ethnicity, NH White, NH Black, and 'Other' have a higher median (5) than other racial groups (4).
+The median was 5 for both men and women. The 75th percentile was 10 for women and 9 for men. The two rows shown cover 1,326,868 records, leaving 21,318 outside this comparison. For race/ethnicity, NH White, NH Black, and 'Other' have a higher median (5) than other racial groups (4).
 
 <img src = "figs/age_breaches.png" width = 500px>
 
@@ -55,6 +58,10 @@ The differences across sex and race/ethnicity are not very stark. The difference
 3. [Final Data](notebooks/03_create_final_left_table.ipynb)
 4. [Get HIBP Data](notebooks/04_get_hibp.ipynb)
 5. [Analysis](notebooks/05_concat_fl_dat_analyze.ipynb)
+
+Run the analysis from the repository root with the input table, saved results and log from the same run. Notebook 05 checks that each eligible address has exactly one outcome, that all breach names have metadata, and that the join preserves the number of eligible rows. Only an explicit no-match response in the log counts as zero. The private inputs are excluded from this repository.
+
+Run the offline checks with pandas installed using `python -m unittest discover -s tests`. They use synthetic examples.
 
 ### HIBP Data
 

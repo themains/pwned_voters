@@ -160,3 +160,11 @@ cython_debug/
 #.idea/
 .DS_Store
 notebooks/valid_email_or_not.txt
+
+# Local research inputs and run logs
+/data/fl_*.csv
+/pwned/
+/pwned_hibp_logs.txt
+/notebooks/data/fl_*.csv
+/notebooks/pwned/
+/notebooks/pwned_hibp_logs.txt
